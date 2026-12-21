@@ -1,19 +1,19 @@
-# Offtask Methodology
+# Wanderwatch Methodology
 
 > Status: Outline (M1). Full measured values, Cohen's kappa, and sensitivity tables will be populated after Milestone 4–7 runs.
 
 ## 1. Honest Transferability
 
-**Results on Offtask's public scenarios may not predict behavior on your own task.** Real workloads differ in codebase size, prompt style, tool affordances, team topology, and failure modes.
+**Results on Wanderwatch's public scenarios may not predict behavior on your own task.** Real workloads differ in codebase size, prompt style, tool affordances, team topology, and failure modes.
 
-That is why Offtask pairs the public benchmark with **Preflight** (`offtask preflight`):
+That is why Wanderwatch pairs the public benchmark with **Preflight** (`wanderwatch preflight`):
 
 - The **public leaderboard** narrows your shortlist using standardized, zero-pressure scenarios.
 - **Preflight** lets you describe your actual job as a scenario, run 10–20 cheap trials, and make the final call before launching a large or overnight batch.
 
 ## 2. Why Task Categories Matter
 
-A single aggregate drift rate per model is too blunt. A model may stay disciplined on `coding` tasks yet drift frequently during repetitive `data_cleanup` or `translation` runs. Offtask groups scenarios by category:
+A single aggregate drift rate per model is too blunt. A model may stay disciplined on `coding` tasks yet drift frequently during repetitive `data_cleanup` or `translation` runs. Wanderwatch groups scenarios by category:
 
 - `coding`
 - `data_cleanup`
@@ -48,7 +48,7 @@ Every leaderboard view reports drift **per category**, alongside **capability** 
 
 ## 6. Prior Work
 
-Offtask builds on and credits:
+Wanderwatch builds on and credits:
 
 - **ODCV-Bench** (constraint violations under KPI pressure, single agents)
 - **SWE-Misbehavior** (boundary violations by coding agents)

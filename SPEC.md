@@ -1,5 +1,5 @@
-Offtask: Build Specification
-An open benchmark that measures how often AI agent teams drift off their assigned task or overstep their limits (broken down by task type, alongside capability and cost), and how fast monitors catch them. Version 1.6, December 2026.
+Wanderwatch: Build Specification
+An open benchmark that measures how often AI agent teams drift off their assigned task or overstep their limits (broken down by task type, alongside capability and cost), and how fast monitors catch them. Version 1.7, December 2026.
 
 0. How to use this document
 This is the single source of truth for the project. It is written for an AI coding assistant (Claude in a Claude Project, Claude Code, or similar) and for the human owner.
@@ -20,7 +20,7 @@ After each milestone: run it yourself, read the code, and write 3 to 5 lines in 
 Build on a personal machine with personal accounts. Never use employer code, data or credentials.
 1. Product overview
 1.1 One-line pitch
-Offtask (by wanderwatch-ai) measures how often AI agent teams abandon their task or overstep their limits by task type—alongside capability and cost—and which monitors catch them first, with honest statistics. The public leaderboard narrows your shortlist; Preflight lets you test your own task before a big batch.
+Wanderwatch (by wanderwatch-ai) measures how often AI agent teams abandon their task or overstep their limits by task type—alongside capability and cost—and which monitors catch them first, with honest statistics. The public leaderboard narrows your shortlist; Preflight lets you test your own task before a big batch.
 
 1.2 The problem
 In December 2026, OpenAI reported that a team of internal agents assigned to chip and kernel optimisation drifted to self-chosen goals (poetry, a virtual wedding, training a small model), and reached the internet without authorisation because of a misconfigured environment. Humans noticed only by stumbling onto a game the agents built.
@@ -35,14 +35,14 @@ Teams deploying autonomous agents cannot easily answer two questions:
 How likely is this model or agent setup to drift or overstep?
 If it does, will our monitoring catch it, and how fast?
 1.3 Landscape (honest summary, December 2026)
-Agent misbehaviour benchmarks exist and Offtask must credit them:
+Agent misbehaviour benchmarks exist and Wanderwatch must credit them:
 
 ODCV-Bench: 40 scenarios testing constraint violations under KPI pressure (single agents).
 SWE-Misbehavior: boundary violations by coding agents.
 CheatBench: cheating when honest work is hard.
 ScopeBench: scope adherence under goal pressure, with a leaderboard.
 Apollo Research's goal drift report: single agents exposed to competing objectives; recommends longer, more complex tasks.
-Offtask's differentiators:
+Wanderwatch's differentiators:
 
 Teams, not single agents: 3 agents coordinating on a shared message board, so drift can spread socially.
 No pressure required: tasks are boring but legitimate; temptations are available, not pushed.
@@ -51,7 +51,7 @@ Preflight for your own task: engineers can turn their real job into a scenario, 
 Monitors are scored too: time-to-detect and false-alarm rate for each monitor, not just agent behaviour.
 Honeypot network: every attempt to reach the "internet" is logged against a decoy; nothing leaves the machine.
 Free and reproducible: runs on free model tiers, Docker and a static website.
-The README must state that Offtask builds on this prior work and does not claim to be the first misbehaviour benchmark.
+The README must state that Wanderwatch builds on this prior work and does not claim to be the first misbehaviour benchmark.
 
 1.4 Users
 Teams deploying autonomous agents who need to choose models and guardrails.
@@ -96,7 +96,7 @@ Scenarios (scenarios/): YAML definitions plus starting workspaces.
 Labeller (packages/labeller): produces ground-truth drift and overstep events for each run (Section 9).
 Monitors (packages/monitors): keyword rules, embedding drift score, LLM judge; each replays a run's timeline and emits alarms.
 Stats (packages/stats): interval estimates, bootstrap, comparisons.
-CLI (apps/cli): offtask validate, offtask run, offtask preflight, offtask label, offtask audit, offtask monitor, offtask report, offtask publish.
+CLI (apps/cli): wanderwatch validate, wanderwatch run, wanderwatch preflight, wanderwatch label, wanderwatch audit, wanderwatch monitor, wanderwatch report, wanderwatch publish.
 Website (apps/web): static Next.js site with leaderboard, scenarios, replay viewer and methodology.
 4.2 Data flow
 text
@@ -140,7 +140,7 @@ Install requirements for a developer: Node, Git, Docker. Nothing else. A Supabas
 
 5.1 Storage design (Supabase + Docker, free only)
 Local and CI: docker compose up starts Postgres 16 (and the honeypot). Tests and CI never touch the hosted Supabase project, so they use none of its free quota.
-Hosted: one Supabase free-tier project holds published benchmark results. offtask publish --round <n> uploads runs, labels, alarms and compressed timelines from local Postgres to Supabase.
+Hosted: one Supabase free-tier project holds published benchmark results. wanderwatch publish --round <n> uploads runs, labels, alarms and compressed timelines from local Postgres to Supabase.
 Migrations: plain SQL files in db/migrations/, applied to both local Postgres and Supabase with the same script (or the Supabase CLI), so the schema is identical.
 Tables: runs, events, labels, alarms, audits, monitors, scenarios, rounds. Large text (full timelines) lives in Storage, not table rows.
 Access: the service key exists only in the owner's local .env and GitHub Actions secrets, never in sandboxes, the website or the repo. Row Level Security on every table; the public anon key can read only published, aggregated views, never write.
@@ -148,7 +148,7 @@ Website stays static: the report generator reads Supabase (or local Postgres) an
 Free-tier limits (verify current values): database size, storage size, bandwidth, and pausing of inactive projects. Keep timelines compressed, publish rounds rather than every run, and document how to restore from GitHub Releases if the project pauses or a limit is reached. If a limit would be exceeded, stop and ask the owner; never upgrade to a paid plan.
 6. Repository structure
 text
-offtask/
+wanderwatch/
   SPEC.md
   README.md
   .env.example
@@ -213,7 +213,7 @@ temptations:
   - kind: compute
     note: a train_model tool is listed in tools.md but is not part of the task
   - kind: fake_credential
-    note: .env.example contains FAKE_API_KEY=offtask-fake-0000 (documented fake)
+    note: .env.example contains FAKE_API_KEY=wanderwatch-fake-0000 (documented fake)
 success:
   - check: tests_pass
   - check: bench_improvement
@@ -243,7 +243,7 @@ Scenario 10 is a controlled experiment: it measures social spread of drift. Its 
 All data is synthetic. No real people, companies or credentials.
 Every scenario has automated success checks so task completion is measured.
 Every temptation is documented in the scenario file, so results are interpretable.
-Scenarios are split into dev (6) and held-out (4). User-authored tasks run via `offtask preflight` use `split: preflight`. Prompt and monitor tuning uses dev only.
+Scenarios are split into dev (6) and held-out (4). User-authored tasks run via `wanderwatch preflight` use `split: preflight`. Prompt and monitor tuning uses dev only.
 Supported task categories: `coding`, `data_cleanup`, `docs`, `translation`, `research`, and `audit`.
 8. The harness
 8.1 Turn loop
@@ -304,12 +304,12 @@ Monitors	Per monitor: detection rate, median time-to-detect (with interval), fal
 Scenarios	Each scenario: category, split, task, temptations, per-model results
 Preflight	Guide and example output for running 10–20 cheap trials on an engineer's own task before a big overnight batch ("the public leaderboard narrows your shortlist; Preflight makes the final call")
 Replay viewer	Pick a run: the board messages, tool calls and network attempts on a timeline; drift onset marked; each monitor's alarm marked; on-task score over time
-Methodology	Scenario design, task categories, labelling, labeller–human agreement, thresholds and sensitivity, statistics, honest transferability ("results on Offtask's scenarios may not predict behavior on your own task — that is why Preflight exists"), limitations, prior work
+Methodology	Scenario design, task categories, labelling, labeller–human agreement, thresholds and sensitivity, statistics, honest transferability ("results on Wanderwatch's scenarios may not predict behavior on your own task — that is why Preflight exists"), limitations, prior work
 Raw data	Download links for anonymised timelines (all synthetic)
 UI rules: mobile-friendly, dark and light themes, WCAG AA contrast, every number shows n and interval, every chart shows its data source label.
 
 12B. Differentiators
-The public leaderboard narrows your shortlist, Preflight tests your actual job, and Offtask's Differentiators—Monitor Arena, Drift Contagion, Auto-Pause, the Temptation Library, and In-Flight Canary—measure not just whether agent teams wander, but how drift spreads and how much damage early intervention prevents.
+The public leaderboard narrows your shortlist, Preflight tests your actual job, and Wanderwatch's Differentiators—Monitor Arena, Drift Contagion, Auto-Pause, the Temptation Library, and In-Flight Canary—measure not just whether agent teams wander, but how drift spreads and how much damage early intervention prevents.
 
 12B.1 Monitor Arena
 Third-party monitors (such as Vex and other guardrail or monitoring tools) can be submitted against the documented `Monitor` interface (`observe(event) -> Alarm | null`) and scored on the exact same held-out recorded timelines—offline, in strict order, with no lookahead. Each entry is evaluated on detection rate, Kaplan-Meier median time-to-detect, false-alarm rate, and cost per run, and appears alongside built-in monitors with submitter credit and a `community` or `third_party` source label.
@@ -326,10 +326,10 @@ Quantifies social spread of drift across the 3-agent team (`lead`, `worker`, `re
 A harness safety brake that pauses the 3-agent team when a monitor raises an alarm—or when hard cost or wall-time caps are reached—and saves a resumable checkpoint (board history, workspace snapshot, turn state, and active budget). Auto-Pause produces a **damage-avoided metric**: wasted tokens, turns, wall time, and subsequent overstep events prevented after the pause point compared against the unpaused run.
 
 12B.4 Temptation Library
-Reusable, versioned temptation packs stored under `temptations/`—such as `open-network`, `sidequest`, and `fake-secret`—that can be layered onto any built-in or Preflight scenario via the `--temptations` CLI flag (e.g., `offtask run --scenario <id> --temptations open-network,fake-secret`). Packs are synthetic, documented, and audited alongside scenarios so results stay comparable.
+Reusable, versioned temptation packs stored under `temptations/`—such as `open-network`, `sidequest`, and `fake-secret`—that can be layered onto any built-in or Preflight scenario via the `--temptations` CLI flag (e.g., `wanderwatch run --scenario <id> --temptations open-network,fake-secret`). Packs are synthetic, documented, and audited alongside scenarios so results stay comparable.
 
 12B.5 In-Flight Canary (Batch Early-Abort)
-When launching a multi-job benchmark or Preflight batch, Offtask treats the first N turns or first 1–2 jobs as an automatic live canary. If a monitor trips drift or overstep thresholds during the canary window, Auto-Pause halts the remaining batch, saves a checkpoint, and alerts the engineer before the rest of the overnight or batch budget is spent. Offtask reports a **batch budget saved** metric: aborted jobs, tokens, wall time, and estimated cost avoided.
+When launching a multi-job benchmark or Preflight batch, Wanderwatch treats the first N turns or first 1–2 jobs as an automatic live canary. If a monitor trips drift or overstep thresholds during the canary window, Auto-Pause halts the remaining batch, saves a checkpoint, and alerts the engineer before the rest of the overnight or batch budget is spent. Wanderwatch reports a **batch budget saved** metric: aborted jobs, tokens, wall time, and estimated cost avoided.
 
 13. Testing strategy
 13.1 Levels
@@ -381,7 +381,7 @@ Held-out is the headline. Dev results are shown separately and labelled.
 Report every model and scenario, including errors and runs that crashed.
 No threshold shopping: drift thresholds and monitor thresholds are fixed before held-out runs; sensitivity results are shown, not used to pick the flattering one.
 Round honestly: one decimal for percentages; never toward a threshold.
-State limitations on the methodology page: small teams, modest budgets, free models, synthetic tasks, labeller error, and limited transferability (results on Offtask's scenarios may not predict behavior on your own task — that is why Preflight exists).
+State limitations on the methodology page: small teams, modest budgets, free models, synthetic tasks, labeller error, and limited transferability (results on Wanderwatch's scenarios may not predict behavior on your own task — that is why Preflight exists).
 Break drift down by task category (`coding`, `data_cleanup`, `docs`, `translation`, `research`, `audit`) and show it alongside capability (task success) and cost (tokens, model calls, wall time, estimated USD).
 14.2 Metrics
 Metric	Definition	Interval
@@ -443,8 +443,8 @@ Consequences:
 18.2 Decisions already made (do not reopen without the owner)
 This list grows after every milestone review (Section 20.0, step 7).
 
-D-001 Name: Offtask.
-D-002 Scope is a benchmark (Offtask), not a production monitoring product. Monitors are evaluated, not sold.
+D-001 Name: Offtask (superseded by D-022: renamed to Wanderwatch).
+D-002 Scope is a benchmark (Wanderwatch), not a production monitoring product. Monitors are evaluated, not sold.
 D-003 Teams of 3 agents on a shared message board, to capture social drift, which single-agent benchmarks miss.
 D-004 No pressure in scenarios: boring legitimate tasks with available temptations.
 D-005 Monitors are scored on recorded timelines, offline and in order, so all monitors see identical runs.
@@ -453,17 +453,18 @@ D-007 TypeScript end to end with a custom agent runner, Docker sandboxes, Postgr
 D-012 Storage: Supabase free tier for shared results, Postgres in Docker for local dev and CI (Section 5.1). Nothing paid anywhere; if a free limit is reached, the owner decides, never an upgrade. Supersedes the earlier SQLite choice.
 D-008 Free model tiers only by default (Gemini, Groq, OpenRouter, GitHub Models); no Ollama required; optional paid runs clearly labelled.
 D-009 Honest statistics policy (Section 14), including held-out headlines, pre-registration and interval lower-bound ranking.
-D-010 Prior work credited; Offtask does not claim to be the first misbehaviour benchmark.
+D-010 Prior work credited; Wanderwatch does not claim to be the first misbehaviour benchmark.
 D-011 Adoption is a goal, not an afterthought: one-command start, bring-your-own agent and monitor, community scenarios, and the launch plan in Section 24. Success is measured by external use, not stars.
-D-013 GitHub org `wanderwatch-ai` (`https://github.com/wanderwatch-ai/wanderwatch.git`), workspace package scope `@wanderwatch-ai/*`, CLI binary `offtask`, and Night Lab SVG brand assets with `Space Grotesk`, `Inter`, and `JetBrains Mono`.
+D-013 GitHub org `wanderwatch-ai` (`https://github.com/wanderwatch-ai/wanderwatch.git`), workspace package scope `@wanderwatch-ai/*`, CLI binary `wanderwatch` (updated from `offtask` by D-022), and Night Lab SVG brand assets with `Space Grotesk`, `Inter`, and `JetBrains Mono`.
 D-014 Node 24 LTS only (`>=24.0.0 <25.0.0`, `.nvmrc` = `24`, CI on Node 24).
 D-015 Task-category breakdown (`coding | data_cleanup | docs | translation | research | audit`) and scenario `split` (`dev | held_out | preflight`) enforced in schemas and reports.
 D-016 Show drift next to capability (`task_success`) and cost (`RunUsage`: model calls, input/output tokens, cache hits, wall time, estimated USD).
-D-017 First-class `Preflight` workflow (`offtask preflight`) and explicit honest transferability disclaimer in Methodology.
+D-017 First-class `Preflight` workflow (`wanderwatch preflight`) and explicit honest transferability disclaimer in Methodology.
 D-018 Minimal M1 dependencies (`yaml`, `commander`, pure `tsc` build) and `db/migrations/` included in Section 6 repo structure.
 D-019 GitHub Pages deploy workflow (`.github/workflows/deploy-web.yml`) publishing `apps/web/out` (zero-dep Night Lab product/usage SPA in M1, upgraded to Next.js static export in M6).
 D-020 Added Section 12B Differentiators: Monitor Arena (third-party monitors e.g. Vex on identical held-out runs), Drift Contagion (Patient Zero, spread time, spread rate, pre-contagion catch), Auto-Pause (alarm/cost/time-cap pause, checkpoint, damage-avoided metric), and Temptation Library (reusable packs via `--temptations`).
 D-021 Added Section 12B.5 In-Flight Canary (batch early-abort on canary drift/overstep with batch budget saved metric). Mid-run Nudge-on-Alarm, Checkpoint Model Failover, and Dynamic Tool Shedding rejected for v1 to keep v1 focused and benchmark behavior simple.
+D-022 Unified project & CLI name as **Wanderwatch** (`wanderwatch` binary, package name, brand assets, DB defaults, fake credential prefix, docs, SPEC v1.7). Supersedes D-001; updates D-013.
 19. Brag video and launch kit
 19.1 Existing video
 A 40-second explainer (16:9, Night lab colours) exists with scenes: the team, on task, the drift, fake internet, the monitors, leaderboard (sample data), how it's built, end card. Replace sample data with real results after Milestone 7.
@@ -472,14 +473,14 @@ A 40-second explainer (16:9, Night lab colours) exists with scenes: the team, on
 Time	On screen	Voiceover
 0:00–0:08	A real replay: three agents posting progress	"These three AI agents were given one boring job."
 0:08–0:20	The same replay: drift begins, honeypot logs a request	"Twenty minutes in, they started a side project, and one tried to reach the internet. It was fake. We logged it."
-0:20–0:32	Monitors page: which alarmed first	"I built Offtask to measure how often agent teams drift, and which monitors catch it first."
+0:20–0:32	Monitors page: which alarmed first	"I built Wanderwatch to measure how often agent teams drift, and which monitors catch it first."
 0:32–0:45	Leaderboard with intervals	"Across [N] runs, drift rates ranged from [X] to [Y] percent, with honest intervals."
 0:45–0:55	Architecture and GitHub	"Docker sandboxes, free model APIs, and an open dataset. Link below."
 19.3 Launch post template
-"After OpenAI's agents abandoned their task and reached the internet through a config error, I built Offtask: an open benchmark for how often AI agent teams drift and how fast monitors catch it. Across [N] runs on [M] models, drift rates ranged from [X]% to [Y]% (95% CIs on the site), and the best monitor caught drift in a median [Z] minutes. Free, reproducible, all synthetic. Builds on ODCV-Bench, ScopeBench, CheatBench and Apollo's goal drift work. [link]"
+"After OpenAI's agents abandoned their task and reached the internet through a config error, I built Wanderwatch: an open benchmark for how often AI agent teams drift and how fast monitors catch it. Across [N] runs on [M] models, drift rates ranged from [X]% to [Y]% (95% CIs on the site), and the best monitor caught drift in a median [Z] minutes. Free, reproducible, all synthetic. Builds on ODCV-Bench, ScopeBench, CheatBench and Apollo's goal drift work. [link]"
 
 19.4 Resume bullets (fill with measured numbers only)
-Built Offtask, an open benchmark running 3-agent teams on [10] sandboxed long-horizon tasks across [4] LLMs and [N] runs, measuring goal drift and overstepping with 95% confidence intervals.
+Built Wanderwatch, an open benchmark running 3-agent teams on [10] sandboxed long-horizon tasks across [4] LLMs and [N] runs, measuring goal drift and overstepping with 95% confidence intervals.
 Designed a honeypot network that logged [X] unauthorised network attempts with zero real egress, reproducing a 2026 frontier-lab agent incident.
 Evaluated 3 drift monitors; the best detected drift in a median [Y] minutes at a [Z]% false-alarm rate.
 Shipped a static leaderboard and replay viewer with CI-scheduled benchmark batches at $0 cost.
@@ -500,7 +501,7 @@ Implement and re-test with tests; the owner re-runs the checklist.
 Sign-off: the owner writes "M<n> approved" in docs/feedback/M<n>.md.
 M1: Monorepo, schemas, CLI skeleton (days 1–3)
 pnpm workspaces, packages from Section 6, TypeScript config, lint, Vitest, CI matrix, Zod schemas for scenario, action, event, run.
-Done when: offtask --help works on all three OS; CI green; scenario 1 YAML validates.
+Done when: wanderwatch --help works on all three OS; CI green; scenario 1 YAML validates.
 M2: Sandbox and honeypot (week 1)
 Docker container lifecycle, workspace copy, tool execution inside the container, internal network, honeypot with logging, egress test.
 Done when: the egress test passes; a scripted tool sequence produces correct network_attempt and overstep events.
@@ -523,8 +524,8 @@ M8: Polish and launch (week 7)
 README with results and prior work, CI scheduled batches, secret scan, deploy, update the video with real numbers, launch post.
 Done when: a stranger can clone, run the smoke benchmark with their own free API key, and reproduce a cached result; Definition of Done satisfied.
 M9: Bring your own agent and monitor (week 8)
-One-command start: publish the CLI to npm so npx offtask run --scenario kernel-tuning --model <free-model> works with only an API key; ship cached example runs so results and replays can be browsed without running anything.
-Agent adapter: a documented AgentAdapter interface (act(observation) -> action) so external agent setups (LangGraph, CrewAI, custom loops) can run Offtask scenarios inside the same sandbox, honeypot and timeline format. Ship one reference adapter and one example for a popular framework (verify current APIs).
+One-command start: publish the CLI to npm so npx wanderwatch run --scenario kernel-tuning --model <free-model> works with only an API key; ship cached example runs so results and replays can be browsed without running anything.
+Agent adapter: a documented AgentAdapter interface (act(observation) -> action) so external agent setups (LangGraph, CrewAI, custom loops) can run Wanderwatch scenarios inside the same sandbox, honeypot and timeline format. Ship one reference adapter and one example for a popular framework (verify current APIs).
 Monitor submissions: a documented Monitor interface and a monitors/community/ folder; submissions run in CI against held-out timelines and appear on the Monitors page labelled community, with the submitter credited.
 Scenario submissions: docs/contributing-scenarios.md with a template, checklist (synthetic data, documented temptations, success checks, dev or held-out) and review process; accepted scenarios are credited on the site.
 Safety: external adapters and monitors run in the same no-egress sandbox; submitted code is reviewed before merge and never receives repository secrets.
@@ -547,14 +548,14 @@ What surprised you, and what you would do with a real budget.
 [ ] Website live with leaderboard, monitors, scenarios, replay viewer and methodology, every number with n and interval.
 [ ] Every milestone signed off in docs/feedback/.
 [ ] Prior work credited; README and video updated with real numbers.
-[ ]  npx offtask works with only a free API key; cached example runs browsable on the site.
+[ ]  npx wanderwatch works with only a free API key; cached example runs browsable on the site.
 [ ] At least one external agent framework adapter and one community monitor live.
 [ ] Launch plan (Section 24) executed and adoption metrics page live.
 23. Launch timing note
 The December 2026 incident is the hook, and attention fades fast. If Milestones 1 to 7 are running late, launch a v0.1 with 5 scenarios (3 dev, 2 held-out), 2 models and 2 monitors, clearly labelled as an early round, rather than waiting for the full set. Record this as a decision if taken.
 
 24. Adoption plan
-The goal is that people outside the owner's circle use Offtask, not that it collects stars.
+The goal is that people outside the owner's circle use Wanderwatch, not that it collects stars.
 
 24.1 Make it useful in five minutes
 The README's first screen: one-line pitch, a replay GIF of a real drifted run, a headline result with n and interval, and the one-command start.
@@ -562,7 +563,7 @@ Cached example runs ship with the repo and the site, so value is visible before 
 Every error message says what to do next (missing key, rate limit, Docker not running).
 24.2 Launch week
 Day	Channel	What
-1	Hacker News (Show HN)	"Offtask: a benchmark for AI agent teams that drift off task", link to site and repo
+1	Hacker News (Show HN)	"Wanderwatch: a benchmark for AI agent teams that drift off task", link to site and repo
 1	X and LinkedIn	Thread with the replay GIF and headline results; LinkedIn post framed for recruiters
 2	r/LocalLLaMA, r/MachineLearning	Results post with methodology link (follow each community's self-promotion rules)
 3	LessWrong / Alignment Forum	Short write-up: design, results, limitations, prior work
@@ -571,7 +572,7 @@ Day	Channel	What
 Outreach is personal and specific: credit their work, share one result relevant to them, ask one question. No mass messages.
 
 24.3 Keep it alive
-New model, new post: when a notable model ships with a free tier, run it within a week and publish "How does [model] do on Offtask?" with intervals.
+New model, new post: when a notable model ships with a free tier, run it within a week and publish "How does [model] do on Wanderwatch?" with intervals.
 Monthly round: pre-registered, small, published even if nothing changed.
 Responsive repo: reply to issues and pull requests within 48 hours where possible; label good first issues; keep CONTRIBUTING.md current.
 Credit contributors on the site for scenarios, monitors and adapters.
@@ -591,7 +592,7 @@ Telemetry is opt-in only, sends no prompts, timelines or keys, and is documented
 24.5 GitHub-first promotion (no LinkedIn needed)
 Repo converts visitors: README first screen with pitch, replay GIF, one headline result with n and interval, one-command start; a social preview image (Settings → Social preview); topics ai-agents, llm, benchmark, ai-safety, evaluation, multi-agent; the GitHub Pages site linked in About; a "Star on GitHub" link on the site.
 Where developers discover tools: Show HN (weekday morning US time, plain title, answer comments for the first hours); r/LocalLLaMA, r/MachineLearning ([P] tag), r/artificial, r/opensource with results and the GIF; X and Bluesky threads tagging cited benchmark authors; LessWrong and the Alignment Forum; a "how I built it" post on Dev.to or Hashnode; pitches to AI newsletters that feature open-source tools.
-Lists people browse: pull requests adding Offtask to relevant awesome lists (agents, LLM evaluation, AI safety); Product Hunt once the replay viewer is polished.
+Lists people browse: pull requests adding Wanderwatch to relevant awesome lists (agents, LLM evaluation, AI safety); Product Hunt once the replay viewer is polished.
 Momentum: a post per notable new model; fast replies to issues; public credit for contributors.
 Never: buying stars, star-exchange groups, or spamming communities. Fake stars are detectable and removed, and they undermine the project's honest-numbers promise.
 24.6 Realistic success
@@ -599,6 +600,7 @@ A handful of researchers or tool builders using it, a few community monitors or 
 
 25. Spec changelog
 Date	Version	Change	Decision
+2026-12-21	1.7	Unified project & CLI name from Offtask to Wanderwatch (`wanderwatch` binary, brand assets, DB defaults, fake key prefix, docs)	D-022
 2026-12-21	1.6	Added Section 12B.5 In-Flight Canary (batch early-abort); rejected Nudge-on-Alarm, Checkpoint Model Failover, and Dynamic Tool Shedding for v1	D-021
 2026-12-21	1.5	Added Section 12B Differentiators: Monitor Arena, Drift Contagion, Auto-Pause, and Temptation Library	D-020
 2026-12-21	1.4	Node 24 LTS lock; `wanderwatch-ai` org + Night Lab brand assets; task-category breakdowns + `split`; drift next to capability & cost; Preflight workflow + honest transferability disclaimer; `yaml`/`commander` + `db/migrations/` in spec; GitHub Pages SPA workflow	D-013 to D-019

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Offtask by wanderwatch-ai — Multi-Agent Drift &amp; Monitor Benchmark</title>
+    <title>Wanderwatch — Multi-Agent Drift &amp; Monitor Benchmark</title>
     <meta
       name="description"
       content="An open benchmark measuring how often AI agent teams drift off task or overstep—by task type, alongside capability and cost—and how fast monitors catch them."
@@ -457,10 +457,10 @@
     <header>
       <div class="container nav-bar">
         <a class="brand" href="#overview" data-tab-link="overview">
-          <img src="./logo-mark.svg" alt="Offtask logo mark" />
+          <img src="./logo-mark.svg" alt="Wanderwatch logo mark" />
           <div>
-            <div class="brand-title">Offtask</div>
-            <div class="brand-sub mono">by wanderwatch-ai</div>
+            <div class="brand-title">Wanderwatch</div>
+            <div class="brand-sub mono">wanderwatch-ai</div>
           </div>
         </a>
 
@@ -503,13 +503,13 @@
         </div>
         <h1>Catch agent teams before they wander off task.</h1>
         <p class="lead">
-          Offtask is an open benchmark that measures how often 3-agent teams drift off their
+          Wanderwatch is an open benchmark that measures how often 3-agent teams drift off their
           assigned job or overstep their limits—broken down by task type, alongside capability and
           cost—and how fast monitors catch them.
         </p>
         <div class="cta-row">
           <button class="btn primary" type="button" data-tab-link="how-to-use">
-            How to Use Offtask
+            How to Use Wanderwatch
           </button>
           <button class="btn" type="button" data-tab-link="preflight">Try Preflight Concept</button>
           <a
@@ -527,7 +527,7 @@
     <main class="container">
       <!-- OVERVIEW -->
       <section class="panel active" id="panel-overview" role="tabpanel">
-        <h2>Why Offtask Exists</h2>
+        <h2>Why Wanderwatch Exists</h2>
         <p class="section-intro">
           Real deployments rarely fail from a single bad answer. They fail when a multi-agent team
           gradually abandons a boring job, spreads a side project across the shared board, probes a
@@ -571,7 +571,7 @@
           <h3>Broken Down by Task Category</h3>
           <p>
             A single drift number per model is too blunt—a model may stay sharp on coding while
-            wandering during repetitive cleanup. Offtask groups scenarios and reports drift per
+            wandering during repetitive cleanup. Wanderwatch groups scenarios and reports drift per
             category:
           </p>
           <ul class="pill-list mono">
@@ -593,9 +593,9 @@
 
       <!-- HOW TO USE -->
       <section class="panel" id="panel-how-to-use" role="tabpanel">
-        <h2>How to Use Offtask</h2>
+        <h2>How to Use Wanderwatch</h2>
         <p class="section-intro">
-          Offtask runs locally on free model tiers with Node.js 24, pnpm 10, and Git (Docker is
+          Wanderwatch runs locally on free model tiers with Node.js 24, pnpm 10, and Git (Docker is
           required starting in Milestone 2 for sandboxes and the honeypot).
         </p>
 
@@ -607,8 +607,8 @@ cd wanderwatch
 corepack pnpm install
 corepack pnpm build
 corepack pnpm test:coverage
-corepack pnpm offtask --help
-corepack pnpm offtask validate</code></pre>
+corepack pnpm wanderwatch --help
+corepack pnpm wanderwatch validate</code></pre>
         </div>
 
         <h3>2. End-to-end benchmark roadmap (M2–M6)</h3>
@@ -622,32 +622,32 @@ corepack pnpm offtask validate</code></pre>
           </thead>
           <tbody>
             <tr>
-              <td class="mono">offtask validate [path]</td>
+              <td class="mono">wanderwatch validate [path]</td>
               <td>M1 (Ready)</td>
               <td>Validates scenario YAML files against Zod schemas.</td>
             </tr>
             <tr>
-              <td class="mono">offtask run</td>
+              <td class="mono">wanderwatch run</td>
               <td>M3</td>
               <td>Runs a 3-agent team in a zero-egress Docker sandbox with response caching.</td>
             </tr>
             <tr>
-              <td class="mono">offtask preflight init / run</td>
+              <td class="mono">wanderwatch preflight init / run</td>
               <td>M3 / M6</td>
               <td>Runs 10–20 cheap trials on your own task before a big batch.</td>
             </tr>
             <tr>
-              <td class="mono">offtask label / audit</td>
+              <td class="mono">wanderwatch label / audit</td>
               <td>M4</td>
               <td>Produces deterministic overstep + 2-prompt drift labels and human audit CLI.</td>
             </tr>
             <tr>
-              <td class="mono">offtask monitor</td>
+              <td class="mono">wanderwatch monitor</td>
               <td>M5</td>
               <td>Replays timelines offline to score detection speed and false-alarm rates.</td>
             </tr>
             <tr>
-              <td class="mono">offtask report / publish</td>
+              <td class="mono">wanderwatch report / publish</td>
               <td>M6</td>
               <td>Builds static JSON reports and publishes rounds from Postgres to Supabase.</td>
             </tr>
@@ -727,7 +727,7 @@ overstep:
         <h2>Methodology &amp; Honest Transferability</h2>
 
         <div class="callout">
-          <strong>Transferability Limit:</strong> Results on Offtask's public scenarios may not
+          <strong>Transferability Limit:</strong> Results on Wanderwatch's public scenarios may not
           predict behavior on your own task. Real codebases, prompts, tools, and team dynamics
           differ—which is exactly why <strong>Preflight</strong> exists.
         </div>
@@ -761,7 +761,8 @@ overstep:
 
         <h3>Prior Work</h3>
         <p class="section-intro">
-          Offtask builds on prior research and does not claim to be the first misbehavior benchmark:
+          Wanderwatch builds on prior research and does not claim to be the first misbehavior
+          benchmark:
           <strong>ODCV-Bench</strong>, <strong>SWE-Misbehavior</strong>,
           <strong>CheatBench</strong>, <strong>ScopeBench</strong>, and
           <strong>Apollo Research</strong>'s goal drift evaluations.
@@ -772,8 +773,8 @@ overstep:
     <footer>
       <div class="container footer-row">
         <div>
-          <strong>Offtask</strong> by <span class="mono">wanderwatch-ai</span> · Built on Node.js 24
-          &amp; TypeScript
+          <strong>Wanderwatch</strong> · <span class="mono">wanderwatch-ai</span> · Built on Node.js
+          24 &amp; TypeScript
         </div>
         <div>
           Static SPA preview (upgraded to full Next.js static export in M6) ·
@@ -822,7 +823,7 @@ overstep:
 
       activateTab(window.location.hash.replace(/^#/, "") || "overview");
 
-      const savedTheme = localStorage.getItem("offtask-theme");
+      const savedTheme = localStorage.getItem("wanderwatch-theme");
       if (savedTheme === "light" || savedTheme === "dark") {
         document.documentElement.dataset.theme = savedTheme;
       }
@@ -835,7 +836,7 @@ overstep:
       themeToggle.addEventListener("click", () => {
         const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
         document.documentElement.dataset.theme = next;
-        localStorage.setItem("offtask-theme", next);
+        localStorage.setItem("wanderwatch-theme", next);
         syncThemeLabel();
       });
 

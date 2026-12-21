@@ -42,9 +42,9 @@ export function createProgram(io: CliIo = defaultIo): Command {
   const program = new Command();
 
   program
-    .name("offtask")
+    .name("wanderwatch")
     .description(
-      "Offtask by wanderwatch-ai — benchmark multi-agent goal drift, overstepping, and monitors.",
+      "Wanderwatch by wanderwatch-ai — benchmark multi-agent goal drift, overstepping, and monitors.",
     )
     .version("0.1.0")
     .exitOverride()
@@ -124,8 +124,8 @@ export function createProgram(io: CliIo = defaultIo): Command {
     io,
   );
   preflight.action(() => {
-    io.stderr("Command 'offtask preflight' is not implemented yet (scheduled for M3/M6).");
-    io.stderr("Hint: Run 'offtask preflight --help' to see planned subcommands.");
+    io.stderr("Command 'wanderwatch preflight' is not implemented yet (scheduled for M3/M6).");
+    io.stderr("Hint: Run 'wanderwatch preflight --help' to see planned subcommands.");
     io.setExitCode(2);
   });
 

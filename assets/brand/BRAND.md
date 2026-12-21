@@ -1,14 +1,14 @@
-# Brand Guide — Offtask by wanderwatch-ai
+# Brand Guide — Wanderwatch
 
 Aesthetic: **Night Lab** — crisp instrumentation over deep night slate, high contrast, honest signal colors.
 
 ## Logo & Assets
 
-| File                               | Usage                                                                                          |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [`logo.svg`](./logo.svg)           | Primary horizontal lockup (`Offtask` + `BY WANDERWATCH-AI`) for README, docs, and site headers |
-| [`logo-mark.svg`](./logo-mark.svg) | 128×128 geometric radar/fork mark for avatars, social preview, and app icon                    |
-| [`favicon.svg`](./favicon.svg)     | Simplified 64×64 SVG favicon optimized for 16×16 browser tabs                                  |
+| File                               | Usage                                                                                           |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [`logo.svg`](./logo.svg)           | Primary horizontal lockup (`Wanderwatch` + `WANDERWATCH-AI`) for README, docs, and site headers |
+| [`logo-mark.svg`](./logo-mark.svg) | 128×128 geometric radar/fork mark for avatars, social preview, and app icon                     |
+| [`favicon.svg`](./favicon.svg)     | Simplified 64×64 SVG favicon optimized for 16×16 browser tabs                                   |
 
 Meaning of the mark:
 

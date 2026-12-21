@@ -49,5 +49,5 @@ jobs:
 
       - name: CLI smoke check
         run: |
-          pnpm offtask --help
-          pnpm offtask validate
+          pnpm wanderwatch --help
+          pnpm wanderwatch validate

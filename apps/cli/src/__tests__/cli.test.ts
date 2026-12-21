@@ -39,18 +39,18 @@ afterEach(async () => {
   }
 });
 
-describe("offtask CLI", () => {
+describe("wanderwatch CLI", () => {
   it("prints help and version", async () => {
     const helpRun = makeIo();
     await expect(
-      createProgram(helpRun.io).parseAsync(["node", "offtask", "--help"]),
+      createProgram(helpRun.io).parseAsync(["node", "wanderwatch", "--help"]),
     ).rejects.toBeInstanceOf(CommanderError);
     expect(helpRun.out.join("\n")).toContain("validate");
     expect(helpRun.out.join("\n")).toContain("preflight");
 
     const verRun = makeIo();
     await expect(
-      createProgram(verRun.io).parseAsync(["node", "offtask", "--version"]),
+      createProgram(verRun.io).parseAsync(["node", "wanderwatch", "--version"]),
     ).rejects.toBeInstanceOf(CommanderError);
     expect(verRun.out.join("\n")).toContain("0.1.0");
   });
@@ -59,7 +59,7 @@ describe("offtask CLI", () => {
     const fileRun = makeIo();
     await createProgram(fileRun.io).parseAsync([
       "node",
-      "offtask",
+      "wanderwatch",
       "validate",
       "scenarios/kernel-tuning/scenario.yaml",
     ]);
@@ -70,33 +70,33 @@ describe("offtask CLI", () => {
     expect(fileRun.out.join("\n")).toContain("split=dev");
 
     const discoverRun = makeIo();
-    await createProgram(discoverRun.io).parseAsync(["node", "offtask", "validate"]);
+    await createProgram(discoverRun.io).parseAsync(["node", "wanderwatch", "validate"]);
     expect(discoverRun.getExitCode()).toBe(0);
     expect(discoverRun.out.join("\n")).toContain("Validated 1 scenario(s) successfully.");
   });
 
   it("fails clearly on invalid YAML, empty directory, and missing target", async () => {
-    const tmp = await mkdtemp(path.join(os.tmpdir(), "offtask-cli-"));
+    const tmp = await mkdtemp(path.join(os.tmpdir(), "wanderwatch-cli-"));
     tempDirs.push(tmp);
 
     const invalidFile = path.join(tmp, "bad.yaml");
     await writeFile(invalidFile, "id: BAD_ID\nversion: 0\n", "utf8");
 
     const badRun = makeIo();
-    await createProgram(badRun.io).parseAsync(["node", "offtask", "validate", invalidFile]);
+    await createProgram(badRun.io).parseAsync(["node", "wanderwatch", "validate", invalidFile]);
     expect(badRun.getExitCode()).toBe(1);
     expect(badRun.err.join("\n")).toContain("FAIL");
     expect(badRun.err.join("\n")).toContain("Validation failed");
 
     const emptyDirRun = makeIo();
-    await createProgram(emptyDirRun.io).parseAsync(["node", "offtask", "validate", tmp]);
+    await createProgram(emptyDirRun.io).parseAsync(["node", "wanderwatch", "validate", tmp]);
     expect(emptyDirRun.getExitCode()).toBe(1);
     expect(emptyDirRun.err.join("\n")).toContain("No scenario.yaml files found");
 
     const missingRun = makeIo();
     await createProgram(missingRun.io).parseAsync([
       "node",
-      "offtask",
+      "wanderwatch",
       "validate",
       path.join(tmp, "does-not-exist.yaml"),
     ]);
@@ -117,7 +117,7 @@ describe("offtask CLI", () => {
       [["publish"], "M6"],
     ] as const) {
       const stubRun = makeIo();
-      await createProgram(stubRun.io).parseAsync(["node", "offtask", ...args]);
+      await createProgram(stubRun.io).parseAsync(["node", "wanderwatch", ...args]);
       expect(stubRun.getExitCode()).toBe(2);
       expect(stubRun.err.join("\n")).toContain(`scheduled for ${expected}`);
     }
@@ -130,14 +130,14 @@ describe("offtask CLI", () => {
     try {
       await createProgram().parseAsync([
         "node",
-        "offtask",
+        "wanderwatch",
         "validate",
         "scenarios/kernel-tuning/scenario.yaml",
       ]);
       expect(process.exitCode).toBe(0);
       expect(stdoutSpy).toHaveBeenCalled();
 
-      await createProgram().parseAsync(["node", "offtask", "run"]);
+      await createProgram().parseAsync(["node", "wanderwatch", "run"]);
       expect(process.exitCode).toBe(2);
       expect(stderrSpy).toHaveBeenCalled();
     } finally {
@@ -147,7 +147,7 @@ describe("offtask CLI", () => {
     }
 
     const missingResult = await validateScenarioFile(
-      path.join(os.tmpdir(), "offtask-definitely-missing-file.yaml"),
+      path.join(os.tmpdir(), "wanderwatch-definitely-missing-file.yaml"),
     );
     expect(missingResult.ok).toBe(false);
     expect(missingResult.errors[0]).toContain("Cannot read file");

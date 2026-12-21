@@ -4,7 +4,7 @@ Every architectural, statistical, or product decision is recorded here using the
 
 ## Summary of Pre-Existing Decisions (D-001 to D-012)
 
-- **D-001 (accepted, 2026-12-21):** Project name is **Offtask**.
+- **D-001 (superseded by D-022, 2026-12-21):** Project name was originally **Offtask** (renamed to **Wanderwatch** in D-022).
 - **D-002 (accepted, 2026-12-21):** Scope is an open benchmark, not a production monitoring product.
 - **D-003 (accepted, 2026-12-21):** Teams of 3 agents sharing a message board to capture social drift.
 - **D-004 (accepted, 2026-12-21):** Zero-pressure scenarios — boring legitimate tasks with available temptations.
@@ -137,3 +137,16 @@ Options considered:
   Decision: Add Section 12B.5 **In-Flight Canary (Batch Early-Abort)** to `SPEC.md` (run first `N` turns or 1–2 jobs as a live canary; Auto-Pause remaining batch on drift/overstep alarm and report **batch budget saved**). Options 1–3 are rejected for v1 to keep benchmark runs clean and focused.
   Evidence: Owner selected "only 4" during M1 review.
   Consequences: Protects engineers from burning overnight batch budgets on a bad model pick while keeping single-run measurements unconfounded.
+
+## D-022: Unify Project & CLI Name as Wanderwatch
+
+Date: 2026-12-21
+Status: accepted (supersedes D-001; updates D-013)
+Context: After creating the `wanderwatch-ai/wanderwatch` GitHub org and repo, maintaining both "Offtask" and "Wanderwatch" created unnecessary split branding across docs, CLI, and assets. The owner directed unifying on **Wanderwatch** everywhere before pushing M1.
+Options considered:
+
+- Keep **Offtask** as the benchmark/CLI name under the `wanderwatch-ai/wanderwatch` repo.
+- Rename project, CLI binary (`wanderwatch`), Night Lab brand assets, database defaults, fake credential prefix, docs, and `SPEC.md` (v1.7) to **Wanderwatch**.
+  Decision: Unify on **Wanderwatch** (`wanderwatch` CLI binary, `wanderwatch` package name, `FAKE_API_KEY=wanderwatch-fake-0000`, `postgresql://wanderwatch:wanderwatch@localhost:5432/wanderwatch`) and remove nested workspace folders so the repo root matches `wanderwatch-ai/wanderwatch`.
+  Evidence: Owner instruction on 2026-12-21 to rename and push M1 cleanly under one name.
+  Consequences: Single consistent name across repo, CLI, brand assets, docs, website, and future milestones. Historical M1 decision/feedback entries preserve context.
