@@ -1,0 +1,7 @@
+dist
+coverage
+pnpm-lock.yaml
+runs
+cache
+SPEC.md
+node_modules

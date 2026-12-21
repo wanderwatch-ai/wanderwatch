@@ -1,0 +1,11 @@
+{
+  "name": "@wanderwatch-ai/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node -e \"console.log('@wanderwatch-ai/web static preview (Next.js TS in M6)')\"",
+    "preview": "node -e \"console.log('Open apps/web/out/index.html or run: npx serve apps/web/out')\""
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@wanderwatch-ai/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/cli.js",
+  "types": "./dist/cli.d.ts",
+  "bin": {
+    "offtask": "./dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@wanderwatch-ai/schemas": "workspace:*",
+    "commander": "^13.1.0"
+  }
+}
