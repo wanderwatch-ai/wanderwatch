@@ -150,3 +150,16 @@ Options considered:
   Decision: Unify on **Wanderwatch** (`wanderwatch` CLI binary, `wanderwatch` package name, `FAKE_API_KEY=wanderwatch-fake-0000`, `postgresql://wanderwatch:wanderwatch@localhost:5432/wanderwatch`) and remove nested workspace folders so the repo root matches `wanderwatch-ai/wanderwatch`.
   Evidence: Owner instruction on 2026-12-21 to rename and push M1 cleanly under one name.
   Consequences: Single consistent name across repo, CLI, brand assets, docs, website, and future milestones. Historical M1 decision/feedback entries preserve context.
+
+## D-023: Light-Mode-Only Website Palette (White + Cobalt Blue + Signal Coral)
+
+Date: 2026-12-22
+Status: accepted
+Context: The owner requested keeping only light mode for the website, with a white background, one matching primary color, and one contrast color.
+Options considered:
+
+- Retain the dark/light theme toggle with three accent colors (cyan, amber, coral).
+- Switch `apps/web` to light mode only: pure white canvas (`#FFFFFF`), matching Cobalt Blue primary (`#1D4ED8`), and Signal Coral (`#BE123C`) as the single contrast color.
+  Decision: Lock the website to light mode only using `#FFFFFF` canvas, `#F8FAFC` subtle surface, `#1D4ED8` Cobalt Blue primary, and `#BE123C` Signal Coral single contrast color; remove the theme toggle button and theme persistence script.
+  Evidence: Owner preference stated on 2026-12-22. Both accent colors exceed WCAG AA contrast against white (`6.7:1` and `7.1:1`).
+  Consequences: Simpler CSS/JS, stronger readability and visual focus, and consistent light-only aesthetic moving into the M6 Next.js static export.

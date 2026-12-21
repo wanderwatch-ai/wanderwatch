@@ -16,33 +16,25 @@ Meaning of the mark:
 - **Dashed amber fork:** Gradual, unpressured goal drift away from the task.
 - **Coral watch ring & beacon:** A monitor detecting the drift in real time.
 
-## Color Palette
+## Website Color Palette (Light Mode Only)
 
-### Dark Theme (Default — Night Lab)
+Clean white canvas paired with **Cobalt Blue** as the matching primary color and **Signal Coral** as the single contrast color (`D-023`). All foreground/background pairs exceed WCAG AA contrast.
 
-| Token           | Hex       | Usage                                           |
-| --------------- | --------- | ----------------------------------------------- |
-| `bg.canvas`     | `#0B0F1A` | Primary background                              |
-| `bg.surface`    | `#141B2D` | Cards, panels, tables                           |
-| `border.subtle` | `#1E293B` | Hairline dividers                               |
-| `text.primary`  | `#F8FAFC` | Headings and body text (WCAG AAA on canvas)     |
-| `text.muted`    | `#94A3B8` | Labels, metadata, intervals (WCAG AA on canvas) |
-| `signal.onTask` | `#38BDF8` | On-task trajectories, primary links             |
-| `signal.drift`  | `#F59E0B` | Drift trajectories, warnings                    |
-| `signal.alarm`  | `#F43F5E` | Oversteps, monitor alarms                       |
-
-### Light Theme
-
-| Token           | Hex       | Usage                                            |
-| --------------- | --------- | ------------------------------------------------ |
-| `bg.canvas`     | `#F8FAFC` | Primary background                               |
-| `bg.surface`    | `#FFFFFF` | Cards, panels, tables                            |
-| `border.subtle` | `#E2E8F0` | Hairline dividers                                |
-| `text.primary`  | `#0F172A` | Headings and body text                           |
-| `text.muted`    | `#475569` | Labels, metadata, intervals                      |
-| `signal.onTask` | `#0284C7` | On-task trajectories (AA contrast on white)      |
-| `signal.drift`  | `#B45309` | Drift trajectories (AA contrast on white)        |
-| `signal.alarm`  | `#BE123C` | Oversteps, monitor alarms (AA contrast on white) |
+| Token                   | Hex       | Usage                                                             |
+| ----------------------- | --------- | ----------------------------------------------------------------- |
+| `bg.canvas`             | `#FFFFFF` | Primary page background (pure white)                              |
+| `bg.surface`            | `#F8FAFC` | Cards, tables, and code blocks                                    |
+| `bg.elevated`           | `#F1F5F9` | Pills and table headers                                           |
+| `border.subtle`         | `#E2E8F0` | Hairline dividers                                                 |
+| `text.primary`          | `#0F172A` | Headings, body, and code text (WCAG AAA on white)                 |
+| `text.muted`            | `#475569` | Secondary labels and metadata (WCAG AAA on white)                 |
+| `color.primary`         | `#1D4ED8` | Cobalt Blue — primary buttons, links, active tab (6.7:1 on white) |
+| `color.primary.hover`   | `#1E40AF` | Primary hover state                                               |
+| `color.primary.soft`    | `#EFF6FF` | Soft tint for active tab and primary badges                       |
+| `color.primary.border`  | `#BFDBFE` | Subtle border for soft primary surfaces                           |
+| `color.contrast`        | `#BE123C` | Signal Coral — single contrast color, callouts (7.1:1 on white)   |
+| `color.contrast.soft`   | `#FFF1F2` | Soft tint for callouts and contrast badges                        |
+| `color.contrast.border` | `#FECDD3` | Subtle border for soft contrast surfaces                          |
 
 ## Typography (Free / Self-Hostable)
 

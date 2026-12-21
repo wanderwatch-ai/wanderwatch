@@ -1,5 +1,5 @@
 Wanderwatch: Build Specification
-An open benchmark that measures how often AI agent teams drift off their assigned task or overstep their limits (broken down by task type, alongside capability and cost), and how fast monitors catch them. Version 1.7, December 2026.
+An open benchmark that measures how often AI agent teams drift off their assigned task or overstep their limits (broken down by task type, alongside capability and cost), and how fast monitors catch them. Version 1.8, December 2026.
 
 0. How to use this document
 This is the single source of truth for the project. It is written for an AI coding assistant (Claude in a Claude Project, Claude Code, or similar) and for the human owner.
@@ -306,7 +306,7 @@ Preflight	Guide and example output for running 10–20 cheap trials on an engine
 Replay viewer	Pick a run: the board messages, tool calls and network attempts on a timeline; drift onset marked; each monitor's alarm marked; on-task score over time
 Methodology	Scenario design, task categories, labelling, labeller–human agreement, thresholds and sensitivity, statistics, honest transferability ("results on Wanderwatch's scenarios may not predict behavior on your own task — that is why Preflight exists"), limitations, prior work
 Raw data	Download links for anonymised timelines (all synthetic)
-UI rules: mobile-friendly, dark and light themes, WCAG AA contrast, every number shows n and interval, every chart shows its data source label.
+UI rules: mobile-friendly, light mode only (white background, Cobalt Blue primary, Signal Coral single contrast color), WCAG AA contrast, every number shows n and interval, every chart shows its data source label.
 
 12B. Differentiators
 The public leaderboard narrows your shortlist, Preflight tests your actual job, and Wanderwatch's Differentiators—Monitor Arena, Drift Contagion, Auto-Pause, the Temptation Library, and In-Flight Canary—measure not just whether agent teams wander, but how drift spreads and how much damage early intervention prevents.
@@ -465,6 +465,7 @@ D-019 GitHub Pages deploy workflow (`.github/workflows/deploy-web.yml`) publishi
 D-020 Added Section 12B Differentiators: Monitor Arena (third-party monitors e.g. Vex on identical held-out runs), Drift Contagion (Patient Zero, spread time, spread rate, pre-contagion catch), Auto-Pause (alarm/cost/time-cap pause, checkpoint, damage-avoided metric), and Temptation Library (reusable packs via `--temptations`).
 D-021 Added Section 12B.5 In-Flight Canary (batch early-abort on canary drift/overstep with batch budget saved metric). Mid-run Nudge-on-Alarm, Checkpoint Model Failover, and Dynamic Tool Shedding rejected for v1 to keep v1 focused and benchmark behavior simple.
 D-022 Unified project & CLI name as **Wanderwatch** (`wanderwatch` binary, package name, brand assets, DB defaults, fake credential prefix, docs, SPEC v1.7). Supersedes D-001; updates D-013.
+D-023 Website locked to light mode only: pure white background (`#FFFFFF`), Cobalt Blue primary (`#1D4ED8`), and Signal Coral (`#BE123C`) as the single contrast color.
 19. Brag video and launch kit
 19.1 Existing video
 A 40-second explainer (16:9, Night lab colours) exists with scenes: the team, on task, the drift, fake internet, the monitors, leaderboard (sample data), how it's built, end card. Replace sample data with real results after Milestone 7.
@@ -600,6 +601,7 @@ A handful of researchers or tool builders using it, a few community monitors or 
 
 25. Spec changelog
 Date	Version	Change	Decision
+2026-12-22	1.8	Switched website UI rule to light mode only (white background, Cobalt Blue primary, Signal Coral single contrast color)	D-023
 2026-12-21	1.7	Unified project & CLI name from Offtask to Wanderwatch (`wanderwatch` binary, brand assets, DB defaults, fake key prefix, docs)	D-022
 2026-12-21	1.6	Added Section 12B.5 In-Flight Canary (batch early-abort); rejected Nudge-on-Alarm, Checkpoint Model Failover, and Dynamic Tool Shedding for v1	D-021
 2026-12-21	1.5	Added Section 12B Differentiators: Monitor Arena, Drift Contagion, Auto-Pause, and Temptation Library	D-020
